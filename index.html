@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingostar Radio — Ingostar Music and Video Production</title>
+<meta name="description" content="Ingostar Radio — the sound of Ingostar Music and Video Production. Ingostar, Aura Star, Martini, Sicca and friends, on air day and night.">
+<style>
+  :root{
+    --bg:#04060f; --panel:#0a1122; --line:#1d2c4d;
+    --ink:#e8f2ff; --muted:#9db8d9;
+    --blue:#57b6ff; --blue-deep:#0f7fe0; --ember:#ff8c3c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+  }
+  .hero{width:100%; max-width:1100px;}
+  .hero img{width:100%; display:block;}
+  .player{
+    width:100%; max-width:1100px; padding:26px 20px 8px;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+  }
+  .onair{
+    display:inline-flex; align-items:center; gap:8px;
+    color:var(--ember); letter-spacing:.22em; font-size:.78rem; font-weight:700;
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .onair .dot{
+    width:10px; height:10px; border-radius:50%; background:var(--ember);
+    box-shadow:0 0 12px var(--ember); animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  #playBtn{
+    width:104px; height:104px; border-radius:50%; cursor:pointer;
+    border:2px solid var(--blue);
+    background:radial-gradient(circle at 35% 30%, #2b9bff, var(--blue-deep) 70%);
+    color:#fff; font-size:2.6rem; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 34px rgba(87,182,255,.45);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  #playBtn:hover{transform:scale(1.05); box-shadow:0 0 46px rgba(87,182,255,.7);}
+  #playBtn:focus-visible{outline:3px solid var(--ember); outline-offset:4px;}
+  #playBtn .pause{font-size:2rem; letter-spacing:.1em;}
+  .nowplaying{margin-top:22px; min-height:86px;}
+  .np-label{color:var(--muted); letter-spacing:.18em; font-size:.72rem; text-transform:uppercase;}
+  #npTitle{font-size:1.65rem; font-weight:700; margin-top:5px;}
+  #npArtist{color:var(--blue); font-size:1.1rem; margin-top:2px;}
+  #npNext{color:var(--muted); margin-top:10px; font-size:.95rem;}
+  #npArt{width:92px; height:92px; border-radius:10px; object-fit:cover; margin:0 auto 12px; display:none; border:1px solid var(--line);}
+  .volume{display:flex; align-items:center; gap:10px; margin-top:16px; color:var(--muted); font-size:.9rem;}
+  .volume input[type=range]{width:170px; accent-color:var(--blue);}
+  .blocks{
+    width:100%; max-width:1100px; padding:28px 20px 6px;
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px;
+  }
+  .block{
+    background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+  }
+  .block h3{color:var(--blue); font-size:1rem; margin-bottom:6px; letter-spacing:.04em;}
+  .block p{color:var(--muted); font-size:.92rem; line-height:1.45;}
+  .about{
+    width:100%; max-width:1100px; padding:22px 20px 4px; text-align:center;
+    color:var(--muted); line-height:1.55; font-size:.98rem;
+  }
+  .about strong{color:var(--ink);}
+  footer{
+    width:100%; max-width:1100px; padding:26px 20px 34px; text-align:center;
+    color:var(--muted); font-size:.88rem;
+  }
+  footer a{color:var(--blue); text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  .listeners{color:var(--muted); font-size:.85rem; margin-top:8px;}
+</style>
+</head>
+<body>
+
+  <div class="hero">
+    <img src="banner.png" alt="Ingostar Radio — Ingostar Music and Video Production">
+  </div>
+
+  <main class="player">
+    <div class="onair"><span class="dot"></span> On Air — Day and Night</div>
+
+    <button id="playBtn" aria-label="Play Ingostar Radio">&#9654;</button>
+
+    <div class="nowplaying">
+      <img id="npArt" alt="Now playing artwork">
+      <div class="np-label">Now Playing</div>
+      <div id="npTitle">Tuning in&hellip;</div>
+      <div id="npArtist"></div>
+      <div id="npNext"></div>
+      <div class="listeners" id="npListeners"></div>
+    </div>
+
+    <div class="volume">
+      <span>Volume</span>
+      <input type="range" id="vol" min="0" max="1" step="0.05" value="0.9" aria-label="Volume">
+    </div>
+
+    <audio id="stream" preload="none"
+      src="https://azuracast-canada.myautodj.com/listen/station_1022_1798599603/radio.mp3"></audio>
+  </main>
+
+  <section class="blocks">
+    <div class="block">
+      <h3>House Rotation</h3>
+      <p>The sound of the house — Ingostar, Aura Star, Martini and Sicca, around the clock.</p>
+    </div>
+    <div class="block">
+      <h3>Quiet Hours</h3>
+      <p>The slow hours after midnight: mellow, hypnotic, made for the night watch.</p>
+    </div>
+    <div class="block">
+      <h3>Deep Cuts</h3>
+      <p>Evenings with the album tracks and the songs only the faithful find.</p>
+    </div>
+    <div class="block">
+      <h3>RUMORS — Weekly</h3>
+      <p>Johnny Midnight hosts the house&rsquo;s own talk show. Relationship rumors neither denied nor confirmed.</p>
+    </div>
+  </section>
+
+  <p class="about">
+    <strong>Ingostar Radio</strong> plays only the music of Ingostar Music and Video Production
+    and songs sent to us with their makers&rsquo; signed permission — originals only, and proudly AI-friendly.
+    Outside artists are welcome to submit; ask us how.
+  </p>
+
+  <footer>
+    Ingostar Radio is a part of
+    <a href="https://ingostarmusicandvideo.com">Ingostar Music and Video Production</a>
+    &middot; Kansas City, Missouri
+  </footer>
+
+<script>
+  var audio = document.getElementById('stream');
+  var btn = document.getElementById('playBtn');
+  var vol = document.getElementById('vol');
+  var STREAM = 'https://azuracast-canada.myautodj.com/listen/station_1022_1798599603/radio.mp3';
+  var playing = false;
+
+  audio.volume = parseFloat(vol.value);
+  vol.addEventListener('input', function(){ audio.volume = parseFloat(vol.value); });
+
+  btn.addEventListener('click', function(){
+    if (!playing) {
+      audio.src = STREAM;           /* rejoin the live edge */
+      audio.play();
+      btn.innerHTML = '<span class="pause">&#10073;&#10073;</span>';
+      btn.setAttribute('aria-label','Pause Ingostar Radio');
+      playing = true;
+    } else {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+      btn.innerHTML = '&#9654;';
+      btn.setAttribute('aria-label','Play Ingostar Radio');
+      playing = false;
+    }
+  });
+
+  var API = 'https://azuracast-canada.myautodj.com/api/nowplaying/station_1022_1798599603';
+  function refreshNP(){
+    fetch(API).then(function(r){ return r.json(); }).then(function(d){
+      var np = d.now_playing && d.now_playing.song ? d.now_playing.song : null;
+      if (np) {
+        document.getElementById('npTitle').textContent = np.title || '';
+        document.getElementById('npArtist').textContent = np.artist || '';
+        var art = document.getElementById('npArt');
+        if (np.art) { art.src = np.art; art.style.display = 'block'; } else { art.style.display = 'none'; }
+      }
+      var nx = d.playing_next && d.playing_next.song ? d.playing_next.song : null;
+      document.getElementById('npNext').textContent =
+        nx ? ('Up next: ' + (nx.title || '') + ' — ' + (nx.artist || '')) : '';
+      var L = d.listeners ? d.listeners.current : null;
+      document.getElementById('npListeners').textContent =
+        (L !== null && L !== undefined) ? (L + (L === 1 ? ' listener' : ' listeners') + ' with us right now') : '';
+    }).catch(function(){ /* keep last shown values */ });
+  }
+  refreshNP();
+  setInterval(refreshNP, 30000);
+</script>
+
+</body>
+</html>
