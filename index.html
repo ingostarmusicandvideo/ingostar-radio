@@ -215,10 +215,25 @@
       var L = d.listeners ? d.listeners.current : null;
       document.getElementById('npListeners').textContent =
         (L !== null && L !== undefined) ? (L + (L === 1 ? ' listener' : ' listeners') + ' with us right now') : '';
+      scheduleNext(d);
     }).catch(function(){ /* keep last shown values */ });
   }
+  var npTimer = null;
+  function scheduleNext(d){
+    var delay = 20000;
+    try {
+      var npd = d && d.now_playing ? d.now_playing : null;
+      if (npd && npd.duration && npd.elapsed !== null && npd.elapsed !== undefined) {
+        var remain = (npd.duration - npd.elapsed) * 1000 + 1500;
+        if (remain >= 3000 && remain <= 900000) { delay = remain; }
+      }
+    } catch(e) { /* fall back to the safety delay */ }
+    if (npTimer) { clearTimeout(npTimer); }
+    npTimer = setTimeout(refreshNP, delay);
+  }
   refreshNP();
-  setInterval(refreshNP, 30000);
+  setInterval(refreshNP, 20000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { refreshNP(); } });
 </script>
 
 </body>
